@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: springreact-backend
+
+  # Default profile: in-memory H2 DB, zero setup needed for local dev
+  datasource:
+    url: jdbc:h2:mem:springreact;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: "change-this-to-a-long-random-secret-in-production-please"
+    expiration-ms: 86400000 # 24 hours
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
