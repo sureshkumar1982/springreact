@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/springreact
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRES_USER:springreact}
+    password: ${POSTGRES_PASSWORD:springreact}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-secret-in-production-please}
+    expiration-ms: 86400000

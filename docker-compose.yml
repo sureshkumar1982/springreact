@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: springreact-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: springreact
+      POSTGRES_USER: springreact
+      POSTGRES_PASSWORD: springreact
+    ports:
+      - "5432:5432"
+    volumes:
+      - springreact-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U springreact"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: springreact-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      POSTGRES_USER: springreact
+      POSTGRES_PASSWORD: springreact
+      JWT_SECRET: change-this-to-a-long-random-secret-in-production-please
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: springreact-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  springreact-db-data:
